@@ -2290,7 +2290,7 @@ function handleOpenQuery(){
    if(id&&trainings[id])setTimeout(()=>openTraining(id),120);else setTimeout(()=>showPage('trainingList'),120);
    history.replaceState({},'',location.pathname);return true;
   }
-  const map={home:'home',chat:'chat',schedule:'schedule',media:'media',resources:'files'};
+  const map={home:'home',chat:'chat',schedule:'schedule',media:'media',resources:'files',memberAdmin:'memberAdmin'};
   if(map[open]){setTimeout(()=>{showPage(map[open]);if(open==='chat')switchChat('group')},120);history.replaceState({},'',location.pathname);return true;}
   return false;
  }catch(_){return false}
