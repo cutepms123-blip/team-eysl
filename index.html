@@ -1289,6 +1289,7 @@ if(window.pdfjsLib){
    <input id="authLoginNickname" maxlength="30" autocomplete="username" placeholder="닉네임">
    <input id="authLoginPassword" type="password" maxlength="72" autocomplete="current-password" placeholder="비밀번호">
    <button id="loginBtn" class="btn primary" type="button" onclick="loginMember()">로그인</button>
+   <button class="btn outline" type="button" onclick="openPasswordReset()">비밀번호 변경 · 잊어버렸어요</button>
    <button class="legacyLink" type="button" onclick="toggleLegacyRecovery()">기존 총관리자 계정 비밀번호 설정</button>
    <div id="legacyRecovery" class="legacyRecovery">
     <div class="legacyNote">기존 총관리자 계정에 한해 1회만 사용합니다.</div>
@@ -1298,6 +1299,17 @@ if(window.pdfjsLib){
    </div>
   </div>
 
+  <div id="passwordResetForm" class="authSimple" style="display:none">
+   <h2 style="font-size:18px;margin:0">비밀번호 변경</h2>
+   <input id="resetNickname" maxlength="60" autocomplete="username" placeholder="가입한 닉네임">
+   <button id="resetRequestBtn" class="btn outline" type="button" onclick="requestPasswordReset()">관리자에게 변경 승인 요청</button>
+   <div class="authHint">관리자가 변경 코드를 발급해 카카오톡으로 전달하면 아래에 입력해주세요.</div>
+   <input id="resetCode" maxlength="8" autocomplete="one-time-code" autocapitalize="characters" placeholder="변경 코드 6자리">
+   <input id="resetPassword" type="password" maxlength="72" autocomplete="new-password" placeholder="새 비밀번호 (8자 이상)">
+   <input id="resetPasswordConfirm" type="password" maxlength="72" autocomplete="new-password" placeholder="새 비밀번호 확인">
+   <button id="resetSubmitBtn" class="btn primary" type="button" onclick="redeemPasswordReset()">새 비밀번호로 변경</button>
+   <button class="btn outline" type="button" onclick="switchAuthMode('login')">로그인 화면으로 돌아가기</button>
+  </div>
   <div id="authPending" class="authPending">
    <div class="pendingIcon">✓</div>
    <h2 id="pendingNickname">가입 신청 완료</h2>
@@ -1458,7 +1470,7 @@ if(window.pdfjsLib){
  <div id="processedMemberList" class="list"></div>
 </section>
 
-<section id="memberAdmin" class="page"><div class="pagehead"><button class="back" onclick="showPage('home')">←</button><h1>회원 관리</h1><span></span></div><div class="manageSummary"><div class="manageCard"><h4>전체 회원 수</h4><strong id="memberCount">0</strong></div><div class="manageCard"><h4>이번 달 출석 TOP 3</h4><div class="rank" id="memberAttendanceTop"><span>데이터 없음</span></div></div><div class="manageCard"><h4>장기 미참여 TOP 3</h4><div class="rank" id="memberInactiveTop"><span>데이터 없음</span></div></div><div class="manageCard"><h4>이번 달 신규 회원</h4><div class="rank" id="memberNewThisMonth"><span>데이터 없음</span></div></div></div><div class="section"><h2>회원 목록</h2></div><div id="memberList" class="list"></div><div class="section"><h2>내보낸 회원</h2></div><div id="blockedList" class="list"></div></section>
+<section id="memberAdmin" class="page"><div class="pagehead"><button class="back" onclick="showPage('home')">←</button><h1>회원 관리</h1><span></span></div><div class="manageSummary"><div class="manageCard"><h4>전체 회원 수</h4><strong id="memberCount">0</strong></div><div class="manageCard"><h4>이번 달 출석 TOP 3</h4><div class="rank" id="memberAttendanceTop"><span>데이터 없음</span></div></div><div class="manageCard"><h4>장기 미참여 TOP 3</h4><div class="rank" id="memberInactiveTop"><span>데이터 없음</span></div></div><div class="manageCard"><h4>이번 달 신규 회원</h4><div class="rank" id="memberNewThisMonth"><span>데이터 없음</span></div></div></div><div id="passwordResetAdminPanel" style="display:none"><div class="section"><h2>비밀번호 변경 요청</h2><button class="btn outline" onclick="loadPasswordResetRequests()">새로고침</button></div><div id="passwordResetAdminList" class="list"></div></div><div class="section"><h2>회원 목록</h2></div><div id="memberList" class="list"></div><div class="section"><h2>내보낸 회원</h2></div><div id="blockedList" class="list"></div></section>
 <section id="memberDetail" class="page"><div class="pagehead"><button class="back" onclick="showPage('memberAdmin')">←</button><h1>회원 상세</h1><span></span></div><div id="memberDetailBody"></div></section>
 <section id="memberRecordDetail" class="page">
  <div class="pagehead"><button class="back" onclick="showPage('memberDetail')">←</button><h1 id="memberRecordDetailTitle">상세 기록</h1><span></span></div>
@@ -2393,7 +2405,7 @@ function showPage(id){
  if(id==='records'){setRecordMajor('meet',document.querySelector('#recordMajor button'));}
  if(id==='recordUploadManager'){if(!canManageRecordUploads()){toast('접근 권한이 없습니다.');return showPage('mypage')}renderRecordUploads();}
  if(id==='attendance')renderAttendance();
- if(id==='memberAdmin'){void (async()=>{await renderMembers();await renderRoleManagement();})()}
+ if(id==='memberAdmin'){void (async()=>{await renderMembers();await renderRoleManagement();if(isMasterAdmin())await loadPasswordResetRequests();})()}
  if(id==='memberApproval'){if(!isMasterAdmin()){toast('총관리자만 회원 승인을 관리할 수 있습니다.');return showPage('home')}renderApprovalRequests();}if(id==='memberDirectory')renderMemberDirectory();
  if(id==='attendanceAdmin')renderAttendanceAdmin();
  if(id==='media')renderMedia('all');
@@ -2429,7 +2441,85 @@ async function callAuthFunction(name,body){
  let data={};try{data=await res.json()}catch(_){}
  return {ok:res.ok,status:res.status,data}
 }
+
+async function resetApi(action,body={},adminAuth=false){
+ const headers={'Content-Type':'application/json','apikey':SUPABASE_PUBLISHABLE_KEY};
+ if(adminAuth){
+  const {data:{session}}=await dbClient.auth.getSession();
+  if(!session)throw Error('다시 로그인해주세요.');
+  headers.Authorization='Bearer '+session.access_token;
+ }
+ const res=await fetch(SUPABASE_URL+'/functions/v1/member-password-reset',{method:'POST',headers,body:JSON.stringify({action,...body})});
+ const data=await res.json();if(!res.ok)throw Error(data.error||'처리하지 못했습니다.');
+ return data;
+}
+function openPasswordReset(){
+ switchAuthMode('login');
+ document.getElementById('loginForm').style.display='none';
+ document.getElementById('passwordResetForm').style.display='flex';
+ document.getElementById('resetNickname').value=document.getElementById('authLoginNickname').value||'';
+ setAuthMessage('');
+}
+async function requestPasswordReset(){
+ const nickname=document.getElementById('resetNickname').value.trim();
+ if(!nickname)return setAuthMessage('닉네임을 입력해주세요.','error');
+ const btn=document.getElementById('resetRequestBtn');btn.disabled=true;
+ try{
+  await resetApi('request',{nickname});
+  setAuthMessage('관리자에게 변경 요청을 전달했습니다. 카카오톡으로 코드를 받으면 아래에 입력해주세요.');
+ }catch(e){setAuthMessage(e.message,'error')}finally{btn.disabled=false}
+}
+async function redeemPasswordReset(){
+ const nickname=document.getElementById('resetNickname').value.trim();
+ const code=document.getElementById('resetCode').value.trim().toUpperCase().replace(/[-\s]/g,'');
+ const password=document.getElementById('resetPassword').value;
+ if(!nickname||code.length!==6)return alert('닉네임과 변경 코드 6자리를 확인해주세요.');
+ if(!validPassword(password))return alert('새 비밀번호는 8자 이상 입력해주세요.');
+ if(password!==document.getElementById('resetPasswordConfirm').value)return alert('새 비밀번호 확인이 일치하지 않습니다.');
+ const btn=document.getElementById('resetSubmitBtn');btn.disabled=true;
+ try{
+  await resetApi('redeem',{nickname,code,password});
+  document.getElementById('authLoginNickname').value=nickname;
+  document.getElementById('authLoginPassword').value='';
+  document.getElementById('resetCode').value='';
+  document.getElementById('resetPassword').value='';
+  document.getElementById('resetPasswordConfirm').value='';
+  switchAuthMode('login');
+  alert('비밀번호가 변경됐습니다. 새 비밀번호로 로그인해주세요.');
+ }catch(e){alert(e.message)}finally{btn.disabled=false}
+}
+async function loadPasswordResetRequests(){
+ if(!isMasterAdmin())return;
+ const panel=document.getElementById('passwordResetAdminPanel'),box=document.getElementById('passwordResetAdminList');
+ panel.style.display='block';box.innerHTML='<div class="card meta">요청을 불러오는 중...</div>';
+ try{
+  const data=await resetApi('list',{},true);
+  const rows=data.requests||[];
+  const ids=[...new Set(rows.map(x=>x.member_id).filter(Boolean))];
+  const {data:memberRows}=ids.length?await dbClient.from('members').select('id,nickname').in('id',ids):{data:[]};
+  const names=new Map((memberRows||[]).map(x=>[x.id,x.nickname]));
+  box.innerHTML=rows.length?rows.map(x=>{
+   const status=x.payload?.status||'requested';
+   const label=status==='completed'?'변경 완료':status==='issued'?'코드 발급됨':'승인 요청';
+   return '<div class="card"><b>'+escHtml(names.get(x.member_id)||'회원')+'</b><p class="meta">'+escHtml(label)+' · '+escHtml(new Date(x.created_at).toLocaleString('ko-KR'))+'</p><button class="btn outline" onclick="issuePasswordResetCode(\''+escAttr(x.member_id)+'\')">변경 코드 발급 / 재발급</button></div>';
+  }).join(''):'<div class="card meta">비밀번호 변경 요청이 없습니다.</div>';
+ }catch(e){box.textContent=e.message}
+}
+async function issuePasswordResetCode(memberId){
+ if(!isMasterAdmin())return;
+ if(!confirm('이 회원의 비밀번호 변경 코드를 발급할까요? 기존 코드는 무효화됩니다.'))return;
+ try{
+  const result=await resetApi('issue',{member_id:memberId},true);
+  const code=result.code;
+  const copied=async()=>{try{await navigator.clipboard.writeText(code);toast('변경 코드가 복사됐습니다.')}catch(e){prompt('코드를 복사해주세요.',code)}};
+  await copied();
+  alert('변경 코드: '+code+'\n유효시간: 발급 후 1시간\n카카오톡으로 회원에게 전달해주세요.');
+  await loadPasswordResetRequests();
+ }catch(e){alert(e.message)}
+}
+
 function switchAuthMode(mode){
+ document.getElementById('passwordResetForm').style.display='none';
  const signup=mode==='signup';
  document.getElementById('signupForm').style.display=signup?'flex':'none';
  document.getElementById('loginForm').style.display=signup?'none':'flex';
