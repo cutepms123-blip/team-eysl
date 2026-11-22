@@ -1083,7 +1083,58 @@ input[type="date"],input[type="time"]{-webkit-appearance:none;appearance:none;wi
  background:#F24B35!important;color:#FFFFFF!important;
  border-color:#F24B35!important;
 }
-.eyslGoalAdmin{padding:14px}.eyslGoalFilters{display:flex;gap:7px;overflow-x:auto;padding-bottom:14px}.eyslGoalFilters button{border:1px solid #494956;border-radius:22px;background:#24262d;color:#eee;padding:9px 13px;white-space:nowrap}.eyslGoalFilters button.active{background:#7760d4;color:white}.eyslGoalAdmin input{width:100%;padding:14px;border-radius:12px;border:1px solid #45454c;background:#202127;color:white}.eyslGoalAdmin #eyslGoalStats{display:flex;justify-content:space-around;gap:8px;margin:16px 0;padding:15px 5px;background:#22232a;border-radius:13px;color:#ccc;font-size:12px}.eyslGoalAdmin #eyslGoalStats div{display:flex;flex-direction:column;text-align:center;gap:6px}.eyslGoalAdmin #eyslGoalStats b{color:#fff;font-size:18px}.eyslGoalRow{display:flex;align-items:center;justify-content:space-between;width:100%;padding:14px 10px;background:#22232a;color:#fff;border:0;border-bottom:1px solid #393a42;text-align:left;gap:8px}.eyslGoalRow span:first-child{display:flex;flex-direction:column;gap:5px}.eyslGoalRow small{color:#aeb0bb;font-size:11px}.eyslGoalRow strong{font-size:14px}.eyslGoalDate{font-size:11px;color:#b5b5bf;white-space:nowrap}#eyslHomeOfficialBanner{background:#050000;border-radius:18px;overflow:hidden;margin:0 0 14px;line-height:0}#eyslHomeOfficialBanner svg{display:block;width:100%;height:auto}</style>
+.eyslGoalAdmin{padding:14px}.eyslGoalFilters{display:flex;gap:7px;overflow-x:auto;padding-bottom:14px}.eyslGoalFilters button{border:1px solid #494956;border-radius:22px;background:#24262d;color:#eee;padding:9px 13px;white-space:nowrap}.eyslGoalFilters button.active{background:#7760d4;color:white}.eyslGoalAdmin input{width:100%;padding:14px;border-radius:12px;border:1px solid #45454c;background:#202127;color:white}.eyslGoalAdmin #eyslGoalStats{display:flex;justify-content:space-around;gap:8px;margin:16px 0;padding:15px 5px;background:#22232a;border-radius:13px;color:#ccc;font-size:12px}.eyslGoalAdmin #eyslGoalStats div{display:flex;flex-direction:column;text-align:center;gap:6px}.eyslGoalAdmin #eyslGoalStats b{color:#fff;font-size:18px}.eyslGoalRow{display:flex;align-items:center;justify-content:space-between;width:100%;padding:14px 10px;background:#22232a;color:#fff;border:0;border-bottom:1px solid #393a42;text-align:left;gap:8px}.eyslGoalRow span:first-child{display:flex;flex-direction:column;gap:5px}.eyslGoalRow small{color:#aeb0bb;font-size:11px}.eyslGoalRow strong{font-size:14px}.eyslGoalDate{font-size:11px;color:#b5b5bf;white-space:nowrap}#eyslHomeOfficialBanner{background:#050000;border-radius:18px;overflow:hidden;margin:0 0 14px;line-height:0}#eyslHomeOfficialBanner svg{display:block;width:100%;height:auto}
+/* EYSL contrast fix 2026-11-22: light record cards on dark app.
+   Keep text contrast independent of inherited page/theme colors. */
+#memberDetail .pbCard, #memberDetail .recordRow,
+#memberRecordDetail .pbCard, #memberRecordDetail .recordRow,
+#memberActivityDetail .recordRow,
+#myPage .pbCard, #myPage .recordRow,
+#mypage .pbCard, #mypage .recordRow,
+#records .pbCard, #records .recordRow {
+  background:#fff!important;
+  color:#15191f!important;
+  -webkit-text-fill-color:#15191f!important;
+}
+#memberDetail .pbCard b, #memberDetail .recordRow b, #memberDetail .recordRow strong,
+#memberRecordDetail .pbCard b, #memberRecordDetail .recordRow b, #memberRecordDetail .recordRow strong,
+#memberActivityDetail .recordRow b, #memberActivityDetail .recordRow strong,
+#myPage .pbCard b, #myPage .recordRow b, #myPage .recordRow strong,
+#mypage .pbCard b, #mypage .recordRow b, #mypage .recordRow strong,
+#records .pbCard b, #records .recordRow b, #records .recordRow strong {
+  color:#15191f!important;
+  -webkit-text-fill-color:#15191f!important;
+  opacity:1!important;
+}
+#memberDetail .pbCard span, #memberRecordDetail .pbCard span,
+#myPage .pbCard span, #mypage .pbCard span, #records .pbCard span {
+  color:#646b75!important;-webkit-text-fill-color:#646b75!important;opacity:1!important;
+}
+#memberDetail .recordRow p, #memberDetail .recordRow small,
+#memberRecordDetail .recordRow p, #memberRecordDetail .recordRow small,
+#memberActivityDetail .recordRow p, #memberActivityDetail .recordRow small,
+#myPage .recordRow p, #mypage .recordRow p,
+#records .recordRow p, #records .recordRow small {
+  color:#68717c!important;-webkit-text-fill-color:#68717c!important;opacity:1!important;
+}
+/* Other white record panels rendered in member summaries */
+#memberDetail .historyCard, #memberDetail .hist,
+#memberDetail .pb, #memberDetail .recordEmpty,
+#memberRecordDetail .historyCard, #memberRecordDetail .hist,
+#myPage .historyCard, #mypage .historyCard {
+  color:#15191f!important;-webkit-text-fill-color:#15191f!important;
+}
+#memberDetail .historyCard b, #memberDetail .hist b, #memberDetail .pb .time,
+#memberRecordDetail .historyCard b, #myPage .historyCard b, #mypage .historyCard b {
+  color:#15191f!important;-webkit-text-fill-color:#15191f!important;opacity:1!important;
+}
+#memberDetail .historyCard span, #memberDetail .historyCard p,
+#memberRecordDetail .historyCard span, #memberRecordDetail .historyCard p,
+#myPage .historyCard span, #mypage .historyCard span {
+  color:#68717c!important;-webkit-text-fill-color:#68717c!important;opacity:1!important;
+}
+
+</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
