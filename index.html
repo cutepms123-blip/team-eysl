@@ -1134,6 +1134,21 @@ input[type="date"],input[type="time"]{-webkit-appearance:none;appearance:none;wi
   color:#68717c!important;-webkit-text-fill-color:#68717c!important;opacity:1!important;
 }
 
+
+/* Actual page id is lowercase #mypage; enforce contrast on all summary tiles. */
+#mypage .pbCard,#mypage .recordRow,#mypage .pb,#mypage .hist,#mypage .historyCard {
+ background:#fff!important;color:#15191f!important;-webkit-text-fill-color:#15191f!important;
+}
+#mypage .pbCard b,#mypage .recordRow b,#mypage .recordRow strong,
+#mypage .pb .time,#mypage .hist b,#mypage .historyCard b,
+#mypage .historyCard strong {
+ color:#15191f!important;-webkit-text-fill-color:#15191f!important;opacity:1!important;
+}
+#mypage .pbCard span,#mypage .pb .stroke,#mypage .hist span,
+#mypage .recordRow p,#mypage .recordRow small,
+#mypage .historyCard p,#mypage .historyCard span {
+ color:#68717c!important;-webkit-text-fill-color:#68717c!important;opacity:1!important;
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
