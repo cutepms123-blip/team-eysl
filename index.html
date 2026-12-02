@@ -2477,7 +2477,7 @@ async function renderMyAchievements(){
 
 let meetAdminRows=[],meetAdminNames={},meetAdminSelected='',meetAdminYear='';
 const meetAdminStrokeOptions=['자유형','배영','평영','접영','개인혼영'];
-function meetAdminStroke(r){const s=String(r.stroke||'').replace(/\s/g,'');if(['자유형','배영','평영','접영'].includes(s))return s;if(['개인혼영','혼영','IM'].includes(s))return '개인혼영';return '기타'}
+function meetAdminStrokeKind(r){const s=String(r.stroke||'').replace(/\s/g,'');if(['자유형','배영','평영','접영'].includes(s))return s;if(['개인혼영','혼영','IM'].includes(s))return '개인혼영';return '기타'}
 function meetAdminIsRelay(r){return r.subcategory==='relay'||r.metadata?.relay===true}
 async function loadMeetAdmin(){
  const box=document.getElementById('meetAdminList');if(!box)return;
@@ -2517,7 +2517,7 @@ function setMeetAdminDistance(v,btn){meetAdminDistance=v;document.querySelectorA
 function setMeetAdminType(type,button){meetAdminType=type;document.querySelectorAll('.meetAdminTabs button').forEach(b=>b.classList.toggle('active',b===button));renderMeetAdminTable()}
 function filteredMeetAdminRows(){
  const stroke=meetAdminStroke,dist=meetAdminDistance,name=(document.getElementById('meetNameFilter')?.value||'').trim().toLowerCase(),sort=document.getElementById('meetSortFilter')?.value||'name';
- const rows=meetAdminRows.filter(r=>r.event_name+'|'+r.event_date===meetAdminSelected).filter(r=>(meetAdminType==='all'||(meetAdminType==='relay')===meetAdminIsRelay(r))&&(!stroke||meetAdminStroke(r)===stroke)&&(!dist||String(r.metadata?.distance||'')===dist)&&(!name||(meetAdminNames[r.member_id]||'').toLowerCase().includes(name)));
+ const rows=meetAdminRows.filter(r=>r.event_name+'|'+r.event_date===meetAdminSelected).filter(r=>(meetAdminType==='all'||(meetAdminType==='relay')===meetAdminIsRelay(r))&&(!stroke||meetAdminStrokeKind(r)===stroke)&&(!dist||String(r.metadata?.distance||'')===dist)&&(!name||(meetAdminNames[r.member_id]||'').toLowerCase().includes(name)));
  rows.sort((a,b)=>sort==='fast'?(recordSeconds(a.result)??Infinity)-(recordSeconds(b.result)??Infinity):String(meetAdminNames[a.member_id]||'').localeCompare(String(meetAdminNames[b.member_id]||''),'ko'));
  return rows;
 }
