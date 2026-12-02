@@ -1505,7 +1505,7 @@ if(window.pdfjsLib){
 <section id="myStatus" class="page"><div class="pagehead"><button class="back" onclick="showPage('mypage')">←</button><h1 id="myStatusTitle">신청현황</h1><span></span></div><div class="filters"><button class="active" onclick="filterMyStatus('all',this)">전체</button><button onclick="filterMyStatus('upcoming',this)">예정</button><button onclick="filterMyStatus('done',this)">종료</button></div><div id="myStatusList" class="list"></div></section>
 <section id="attendance" class="page"><div class="pagehead"><button class="back" onclick="showPage('mypage')">←</button><h1>출석 현황</h1><span></span></div><div id="attSix" class="attSix"></div><div class="yearMonth"><div class="formrow"><label>연도</label><select id="attYear" onchange="renderAttendance()"></select></div><div class="formrow"><label>월</label><select id="attMonth" onchange="renderAttendance()"></select></div></div><div class="section"><h2>출석 내역</h2></div><div id="attList" class="list"></div></section>
 <section id="eventDetail" class="page"><div class="pagehead"><button class="back" onclick="showPage('otherList')">←</button><h1>기타 상세</h1><span></span></div><div id="eventDetailBody"></div></section>
-<section id="teamEvents" class="page"><div class="pagehead"><button class="back" onclick="showPage('home')">←</button><h1>이벤트</h1><span class="meta">v94</span></div><div class="eventHub">
+<section id="meetRecordAdmin" class="page"><div class="pagehead"><button class="back" onclick="showPage('home')">←</button><h1>대회별 기록</h1><span></span></div><div class="section"><h2>대회 선택</h2></div><div id="meetAdminList" class="list"></div></section><section id="meetRecordDetailAdmin" class="page"><div class="pagehead"><button class="back" onclick="showPage('meetRecordAdmin')">←</button><h1>대회 기록 상세</h1><span></span></div><div id="meetAdminDetail"></div></section><section id="teamEvents" class="page"><div class="pagehead"><button class="back" onclick="showPage('home')">←</button><h1>이벤트</h1><span class="meta">v94</span></div><div id="eventLocked" style="display:none;text-align:center;padding:85px 20px"><div style="font-size:65px;margin-bottom:20px">🔒</div><h2>송년회 시상식 이후 공개됩니다</h2><p class="meta">시상식이 끝난 뒤 이벤트 내용을 확인할 수 있어요.</p></div><div class="eventHub" id="eventHubContent">
 <button class="eventHubBtn" onclick="openEventRankingPage('attendance')"><span>출석왕</span><b>›</b></button>
 <button class="eventHubBtn" onclick="openEventRankingPage('late')"><span>지각왕</span><b>›</b></button>
 <button class="eventHubBtn" onclick="openEventRankingPage('improve')"><span>단축왕</span><b>›</b></button>
@@ -1555,7 +1555,7 @@ if(window.pdfjsLib){
 </div>
 
 <div id="drawerOverlay" class="drawerOverlay" onclick="closeDrawer()"></div>
-<aside id="drawer" class="drawer"><div class="drawerHead"><div><b>TEAM EYSL</b><div class="meta" style="margin-top:4px">상세 메뉴</div></div><button onclick="closeDrawer()">✕</button></div><div class="dsec">MAIN</div><div class="ditem main" onclick="drawerGo('home')">홈</div><div class="dparent" onclick="toggleSub('boardSub')"><span>게시판</span><span>›</span></div><div id="boardSub" class="dsub"><div class="ditem" onclick="drawerGo('notice')">공지</div><div class="ditem" onclick="drawerGo('freeBoard')">자유게시판</div></div><div class="dparent" onclick="toggleSub('schedSub')"><span>신청</span><span>›</span></div><div id="schedSub" class="dsub"><div class="ditem" onclick="drawerGo('schedule')">전체 신청</div><div class="ditem" onclick="drawerGo('trainingList')">훈련</div><div class="ditem" onclick="drawerGo('raceList')">대회</div><div class="ditem" onclick="openOtherSchedule()">기타</div></div><div class="ditem main" onclick="drawerGo('memberDirectory')">회원리스트</div><div class="ditem main" onclick="drawerGo('teamEvents')">이벤트</div><div class="dsec">자료실</div><div class="ditem main" onclick="drawerGo('files')">자료실</div><div class="dsec">MY</div><div class="dparent" onclick="toggleSub('mySub')"><span>MYPAGE</span><span>›</span></div><div id="mySub" class="dsub"><div class="ditem" onclick="drawerGo('mypage')">마이페이지 홈</div><div class="ditem" onclick="drawerGo('records')">기록</div><div class="ditem" onclick="closeDrawer();renderMyStatus('race')">나의 대회 신청 내역</div><div class="ditem" onclick="closeDrawer();renderMyStatus('training')">나의 훈련 신청 내역</div><div class="ditem" onclick="closeDrawer();renderMyStatus('event')">나의 기타 신청 내역</div><div class="ditem" onclick="drawerGo('attendance')">출석현황</div></div><div class="dsec">OPEN CHAT</div><div class="ditem main" onclick="openTeamOpenChat()">오픈채팅방 바로가기 ↗</div><div id="adminMenu"><div class="dsec">ADMIN</div><div class="dparent" onclick="toggleSub('adminSub')"><span>관리자</span><span>›</span></div><div id="adminSub" class="dsub"><div id="drawerMemberApproval" class="ditem masterOnly" onclick="drawerGo('memberApproval')">회원 승인</div><div class="ditem" onclick="drawerGo('noticeWrite')">공지 작성</div><div class="ditem" onclick="drawerGo('adminSchedule')">일정 등록</div><div class="ditem" onclick="drawerGo('memberAdmin')">회원 관리</div><div class="ditem" onclick="closeDrawer();openAdminGoals()">목표 기록 관리</div><div class="ditem" onclick="drawerGo('attendanceAdmin')">출석 관리</div><div id="testCenterMenu" class="ditem" onclick="closeDrawer();if(typeof openTestCenter==='function'){openTestCenter()}else{toast('TEST CENTER를 불러오는 중입니다.')}">TEST CENTER</div></div></div></aside>
+<aside id="drawer" class="drawer"><div class="drawerHead"><div><b>TEAM EYSL</b><div class="meta" style="margin-top:4px">상세 메뉴</div></div><button onclick="closeDrawer()">✕</button></div><div class="dsec">MAIN</div><div class="ditem main" onclick="drawerGo('home')">홈</div><div class="dparent" onclick="toggleSub('boardSub')"><span>게시판</span><span>›</span></div><div id="boardSub" class="dsub"><div class="ditem" onclick="drawerGo('notice')">공지</div><div class="ditem" onclick="drawerGo('freeBoard')">자유게시판</div></div><div class="dparent" onclick="toggleSub('schedSub')"><span>신청</span><span>›</span></div><div id="schedSub" class="dsub"><div class="ditem" onclick="drawerGo('schedule')">전체 신청</div><div class="ditem" onclick="drawerGo('trainingList')">훈련</div><div class="ditem" onclick="drawerGo('raceList')">대회</div><div class="ditem" onclick="openOtherSchedule()">기타</div></div><div class="ditem main" onclick="drawerGo('memberDirectory')">회원리스트</div><div class="ditem main" onclick="drawerGo('teamEvents')">이벤트</div><div class="dsec">자료실</div><div class="ditem main" onclick="drawerGo('files')">자료실</div><div class="dsec">MY</div><div class="dparent" onclick="toggleSub('mySub')"><span>MYPAGE</span><span>›</span></div><div id="mySub" class="dsub"><div class="ditem" onclick="drawerGo('mypage')">마이페이지 홈</div><div class="ditem" onclick="drawerGo('records')">기록</div><div class="ditem" onclick="closeDrawer();renderMyStatus('race')">나의 대회 신청 내역</div><div class="ditem" onclick="closeDrawer();renderMyStatus('training')">나의 훈련 신청 내역</div><div class="ditem" onclick="closeDrawer();renderMyStatus('event')">나의 기타 신청 내역</div><div class="ditem" onclick="drawerGo('attendance')">출석현황</div></div><div class="dsec">OPEN CHAT</div><div class="ditem main" onclick="openTeamOpenChat()">오픈채팅방 바로가기 ↗</div><div id="adminMenu"><div class="dsec">ADMIN</div><div class="dparent" onclick="toggleSub('adminSub')"><span>관리자</span><span>›</span></div><div id="adminSub" class="dsub"><div id="drawerMemberApproval" class="ditem masterOnly" onclick="drawerGo('memberApproval')">회원 승인</div><div class="ditem" onclick="drawerGo('noticeWrite')">공지 작성</div><div class="ditem" onclick="drawerGo('adminSchedule')">일정 등록</div><div class="ditem" onclick="drawerGo('memberAdmin')">회원 관리</div><div class="ditem" onclick="closeDrawer();openAdminGoals()">목표 기록 관리</div><div class="ditem" onclick="drawerGo('attendanceAdmin')">출석 관리</div><div class="ditem" onclick="drawerGo('meetRecordAdmin')">대회별 기록</div><div id="testCenterMenu" class="ditem" onclick="closeDrawer();if(typeof openTestCenter==='function'){openTestCenter()}else{toast('TEST CENTER를 불러오는 중입니다.')}">TEST CENTER</div></div></div></aside>
 
 <div id="modal" class="modal"><button class="modalClose" onclick="closeModal()">✕</button><div id="modalContent"></div><div class="modalActions"><a id="modalSave" href="#" download>저장</a></div></div>
 <div id="toast" class="toast"></div>
@@ -2455,7 +2455,59 @@ async function renderMyAchievements(){
  }
 }
 
+
+let meetAdminRows=[],meetAdminNames={},meetAdminSelected='';
+async function loadMeetAdmin(){
+ const box=document.getElementById('meetAdminList');if(!box)return;
+ box.innerHTML='<div class="card meta">대회 기록 불러오는 중...</div>';
+ try{
+  const {data,error}=await dbClient.from('records').select('id,member_id,category,subcategory,stroke,event_name,result,event_date,metadata').in('category',['meet','fin']).order('event_date',{ascending:false}).limit(3000);
+  if(error)throw error;
+  meetAdminRows=(data||[]).filter(r=>r.event_name&&r.member_id);
+  const ids=[...new Set(meetAdminRows.map(r=>r.member_id))];
+  const memberResponse=ids.length?await dbClient.from('members').select('id,nickname').in('id',ids):{data:[],error:null};
+  if(memberResponse.error)throw memberResponse.error;
+  meetAdminNames=Object.fromEntries((memberResponse.data||[]).map(m=>[m.id,m.nickname]));
+  const groups=new Map();
+  for(const r of meetAdminRows){const key=r.event_name+'|'+r.event_date;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r)}
+  box.innerHTML=groups.size?[...groups.entries()].map(([key,rows])=>{const name=rows[0].event_name,date=rows[0].event_date;return '<div class="menuCard" onclick="openMeetAdminDetail('+JSON.stringify(key).replace(/"/g,'&quot;')+')"><b>'+escHtml(name)+'</b><span>'+escHtml(date)+' · 참가 '+new Set(rows.map(r=>r.member_id)).size+'명 · 기록 '+rows.length+'건 ›</span></div>'}).join(''):'<div class="card meta">저장된 대회 기록이 없습니다.</div>';
+ }catch(e){console.error(e);box.textContent='대회 기록을 불러오지 못했습니다: '+e.message}
+}
+function openMeetAdminDetail(key){
+ if(!isAdminUser())return showPage('home');
+ meetAdminSelected=key;showPage('meetRecordDetailAdmin');renderMeetAdminDetail();
+}
+function renderMeetAdminDetail(){
+ const box=document.getElementById('meetAdminDetail');if(!box)return;
+ const rows=meetAdminRows.filter(r=>r.event_name+'|'+r.event_date===meetAdminSelected);
+ if(!rows.length){box.textContent='기록이 없습니다.';return}
+ const name=rows[0].event_name;
+ box.innerHTML='<div class="section"><h2>'+escHtml(name)+'</h2><span class="meta">'+escHtml(rows[0].event_date)+' · 참가 '+new Set(rows.map(r=>r.member_id)).size+'명 · 기록 '+rows.length+'건</span></div><div class="section"><select id="meetStrokeFilter" onchange="renderMeetAdminTable()"><option value="">전체 영법</option>'+[...new Set(rows.map(r=>r.stroke).filter(Boolean))].map(x=>'<option>'+escHtml(x)+'</option>').join('')+'</select> <select id="meetDistanceFilter" onchange="renderMeetAdminTable()"><option value="">전체 거리</option>'+[...new Set(rows.map(r=>String(r.metadata?.distance||'')).filter(Boolean))].sort((a,b)=>Number(a)-Number(b)).map(x=>'<option value="'+escAttr(x)+'">'+escHtml(x)+'m</option>').join('')+'</select><input id="meetNameFilter" placeholder="회원 이름 검색" oninput="renderMeetAdminTable()" style="width:100%;margin-top:10px"><select id="meetSortFilter" onchange="renderMeetAdminTable()"><option value="name">회원명순</option><option value="fast">빠른 기록순</option><option value="rank">순위순</option></select><button class="btn outline" onclick="downloadMeetAdminCsv()">엑셀용 CSV 다운로드</button></div><div id="meetAdminTable" class="list"></div>';
+ renderMeetAdminTable();
+}
+function filteredMeetAdminRows(){
+ const stroke=document.getElementById('meetStrokeFilter')?.value||'',dist=document.getElementById('meetDistanceFilter')?.value||'',name=(document.getElementById('meetNameFilter')?.value||'').trim().toLowerCase(),sort=document.getElementById('meetSortFilter')?.value||'name';
+ const rows=meetAdminRows.filter(r=>r.event_name+'|'+r.event_date===meetAdminSelected).filter(r=>(!stroke||r.stroke===stroke)&&(!dist||String(r.metadata?.distance||'')===dist)&&(!name||(meetAdminNames[r.member_id]||'').toLowerCase().includes(name)));
+ rows.sort((a,b)=>sort==='fast'?(recordSeconds(a.result)??Infinity)-(recordSeconds(b.result)??Infinity):sort==='rank'?(Number(a.metadata?.rank)||Infinity)-(Number(b.metadata?.rank)||Infinity):String(meetAdminNames[a.member_id]||'').localeCompare(String(meetAdminNames[b.member_id]||''),'ko'));
+ return rows;
+}
+function renderMeetAdminTable(){
+ const box=document.getElementById('meetAdminTable');if(!box)return;
+ const rows=filteredMeetAdminRows();
+ box.innerHTML=rows.length?rows.map(r=>'<div class="card"><b>'+escHtml(meetAdminNames[r.member_id]||'회원')+'</b><p class="meta">'+escHtml(r.stroke||r.subcategory||'-')+' · '+escHtml(r.metadata?.distance?String(r.metadata.distance)+'m':'거리 미기록')+' · '+escHtml(r.subcategory==='relay'?'단체전':'개인전')+'</p><strong>'+escHtml(r.result||'-')+'</strong> <span class="meta">'+(r.metadata?.rank!=null?escHtml(r.metadata.rank)+'위':'순위 미기록')+'</span></div>').join(''):'<div class="card meta">조건에 맞는 기록이 없습니다.</div>';
+}
+function downloadMeetAdminCsv(){
+ const rows=filteredMeetAdminRows(),headers=['대회','날짜','회원','종목','거리(m)','구분','기록','순위'];
+ const csv=[headers,...rows.map(r=>[r.event_name,r.event_date,meetAdminNames[r.member_id]||'',r.stroke||'',r.metadata?.distance||'',r.subcategory||'',r.result||'',r.metadata?.rank??''])].map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='EYSL_대회별기록_'+(rows[0]?.event_date||'export')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
 function showPage(id){
+ if(['meetRecordAdmin','meetRecordDetailAdmin'].includes(id)&&!isAdminUser()){toast('관리자 전용 메뉴입니다.');return showPage('home')}
+ if(['eventRankingDetail'].includes(id)&&!isAdminUser()){return showPage('teamEvents')}
+ if(id==='teamEvents'){const locked=document.getElementById('eventLocked'),hub=document.getElementById('eventHubContent');if(locked)locked.style.display=isAdminUser()?'none':'block';if(hub)hub.style.display=isAdminUser()?'':'none';}
+ if(id==='meetRecordAdmin')void loadMeetAdmin();
+
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
  window.scrollTo(0,0);
@@ -5808,7 +5860,7 @@ function setStrokeRankingGender(gender,btn){
  document.querySelectorAll('.strokeRankingTabs button').forEach(b=>b.classList.toggle('active',b===btn));
  document.querySelectorAll('.strokeRankingPanel').forEach(p=>{p.style.display=p.dataset.gender===gender?'':'none'});
 }
-async function openFunEventPage(type){
+async function openFunEventPage(type){if(!isAdminUser())return showPage('teamEvents');
  showPage('eventRankingDetail');
  const titles={pbcollector:'PB 수집왕',competition:'대회왕',medal:'메달왕',stroke:'영법별 랭킹',firstattendance:'첫 출석'};
  document.getElementById('eventRankingTitle').textContent=titles[type]||'이벤트';
@@ -5868,7 +5920,7 @@ async function openFunEventPage(type){
   box.innerHTML='<div class="card meta">이벤트 데이터를 불러오지 못했습니다.</div>';
  }
 }
-async function openEventRankingPage(type){
+async function openEventRankingPage(type){if(!isAdminUser())return showPage('teamEvents');
  showPage('eventRankingDetail');
  const title={attendance:'출석왕',late:'지각왕',improve:'단축왕'}[type]||'이벤트';
  document.getElementById('eventRankingTitle').textContent=title;
